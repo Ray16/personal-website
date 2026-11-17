@@ -57,6 +57,7 @@
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
         filters.closest('.news-section').appendChild(status);
+        var primed = false;
         function filterNews(year) {
             filters.querySelectorAll('button').forEach(function (button) {
                 var active = button.dataset.year === year;
@@ -75,6 +76,13 @@
                 count += visible;
             });
             status.textContent = year === 'recent' ? 'Showing the ' + count + ' latest updates. Choose a year to explore the archive.' : 'Showing ' + count + ' updates' + (year === 'all' ? ' across all years.' : ' from ' + year + '.');
+            if (primed) {
+                var section = filters.closest('.news-section');
+                section.classList.remove('news-updated');
+                void section.offsetWidth;
+                section.classList.add('news-updated');
+            }
+            primed = true;
         }
         filters.addEventListener('click', function (e) {
             var button = e.target.closest('button[data-year]');
