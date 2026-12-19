@@ -7,11 +7,11 @@ A static academic homepage with larger text, a light default theme, and optional
 
 ## Content and sources
 
-- `index.html`: biography, selected papers, dated news, and experience. Recent experience was checked against the CV compiled on October 16, 2026.
-- `data/publications.json`: source-backed publication metadata and image provenance. The list includes the 2026 ModelSEED preprint and the COF-999 JACS article under its Scholar publication year.
+- `index.html`: biography, selected papers, dated news, and experience. Select a graphic for the full paper title and larger image. Select the headline to visit the publication.
+- `data/publications.json`: source-backed publication metadata and image provenance. The gallery field records the original graphic and source separately from list thumbnails.
 - `data/publication-overrides.json`: canonical links and explicit exclusions for preprints superseded by published papers. Posters are listed on the poster page.
 - `publications.html`: the shared page shell plus the generated list between `publications:start` and `publications:end` markers. Edit metadata in the JSON, then run `scripts/publications.py --render-only`.
-- `project.html`: current enzyme-design work, EnzymeAI, and earlier projects. Images are used only where an actual paper image is available; no synthesized thumbnails or filler artwork are used.
+- `project.html` contains expandable research summaries and hackathon links. Keep paper artwork in the publication gallery.
 - `poster.html` and `presentation.html`: poster and presentation records, including the 2026 school and NRT meeting. No poster image is invented when the original is unavailable.
 - `hobby.html` and `link.html`: personal interests and resources.
 - `assets/pdfs/Resume.pdf`: the validated CV published from Overleaf.
@@ -29,6 +29,8 @@ The computer needs to be awake and online, with the existing GitHub credential a
 `.github/workflows/update-content.yml` independently runs daily at 10:23 UTC. It updates explicit attendance/presentation wording after the event ends, compiles and validates the CV from Overleaf, validates changes, commits them, and dispatches deployment. Cloud Scholar reads remain opt-in through the repository variable `SCHOLAR_SYNC_ON_GITHUB=true`; they are disabled by default because the runner was blocked in testing.
 
 Source failures never erase existing papers or the saved CV. Missing images are omitted rather than invented. Exclusions in `data/publication-overrides.json` keep superseded preprints and separately listed posters out of the main paper list.
+
+After CV synchronization, `scripts/refresh_news.py` checks DOI links in the first two CV pages and publication catalog against Crossref. It adds journal articles and preprints dated within the last 120 days when the DOI, full author name, venue and date match the publication criteria. Keep DOI links when shortening announcements so subsequent runs recognize them. Metadata failures leave saved entries intact and are retried on the next run. Events, awards and appointments still need a dated entry.
 
 For news, same-month and cross-month date ranges are supported. A `data-end-date` on a time element can specify an exact end date. Only explicit attendance/presentation phrases are changed; the updater does not rewrite arbitrary biography text or infer new jobs.
 

@@ -15,12 +15,12 @@ with sync_playwright() as p:
     browser=p.chromium.launch(headless=True, executable_path=args.browser_executable)
     page=browser.new_page(viewport={'width':1440,'height':1100},device_scale_factor=1)
     failures=[]
-    page.on('pageerror',lambda error:failures.append(str(error)))
+    page.emulate_media(reduced_motion='reduce')
+    page.on('pageerror',lambda error:failures.append(f'{page.url}: {error}'))
     for width in [1440,1024,768,600,390,320]:
         page.set_viewport_size({'width':width,'height':1000})
         for name in ['index.html','publications.html','project.html','poster.html','presentation.html','hobby.html','link.html','resume.html']:
             page.goto(BASE+'/'+name,wait_until='load')
-            page.emulate_media(reduced_motion='reduce')
             page.evaluate('document.fonts.ready.then(() => true)')
             assert page.locator('h1').count()==1,(name,'h1')
             overflow=page.evaluate('document.documentElement.scrollWidth > window.innerWidth')
@@ -35,7 +35,18 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':390,'height':844})
     page.goto(BASE+'/index.html',wait_until='load')
     assert page.locator('.news-year-group p:visible').count()==6
-    for year in ['2026','2025','2024','2023','2022','all','recent']:
+    gallery=page.locator('.paper-art')
+    assert gallery.count()==4
+    for art in gallery.all():
+        art.click()
+        assert page.locator('.paper-view').is_visible()
+        assert page.locator('.paper-stage img').get_attribute('src')==art.get_attribute('href')
+        assert page.locator('#paper-title a').inner_text()
+        page.keyboard.press('Escape')
+        assert not page.locator('.paper-view').is_visible()
+    print('Publication gallery checked',flush=True)
+    years=page.locator('.news-year-group').evaluate_all('(groups)=>groups.map(g=>g.dataset.year)')
+    for year in years+['all','recent']:
         page.locator(f'button[data-year="{year}"]').click()
         if year not in ['all','recent']:
             assert page.locator('.news-year-group:not(.hidden)').count()==1
@@ -52,6 +63,18 @@ with sync_playwright() as p:
     assert page.url.endswith('project.html')
     assert page.locator('#nav-toggle').get_attribute('aria-expanded')=='false'
     print('Mobile navigation checked',flush=True)
+    assert page.locator('.project-card img, .project-card figure').count()==0
+    projects=page.locator('.project-card details')
+    assert projects.count()>=8
+    for project in projects.all():
+        project.locator('summary').focus()
+        page.keyboard.press('Enter')
+        assert project.locator('.project-body').is_visible()
+        assert page.locator('.project-card details[open]').count()==1
+    page.locator('.project-card details[open] summary').click()
+    page.goto(BASE+'/project.html#enzyme-design')
+    assert page.locator('#enzyme-design .project-body').is_visible()
+    print('Research disclosures and project links checked',flush=True)
     page.locator('#theme-toggle').click()
     expected=page.locator('html').get_attribute('data-theme')
     page.reload(wait_until='load')

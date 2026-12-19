@@ -10,7 +10,28 @@
       "url": "https://doi.org/10.1021/jacs.5c18608",
       "kind": "article",
       "scholar_id": "3KJaM3sAAAAJ:hqOjcs7Dif8C",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=3KJaM3sAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=3KJaM3sAAAAJ:hqOjcs7Dif8C"
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=3KJaM3sAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=3KJaM3sAAAAJ:hqOjcs7Dif8C",
+      "gallery": {
+        "path": "assets/pubs/cof999-toc.png",
+        "label": "TOC graphic, page 21",
+        "source_url": "https://www.osti.gov/servlets/purl/3010682"
+      }
+    },
+    {
+      "title": "Microbial synthesis of process-advantaged oligomeric nylon precursors",
+      "authors": "Liangyu Qian, Jeremy Tang, Ruijie Zhu, Nikolas Capra, Delyana Vasileva, Dana L. Carper, Jerry M. Parks, Jose P. Faria, Vilmos Kertesz, Arvind Ramanathan, Christopher S. Henry, Richard J. Giannone, John F. Cahill, Serena H. Chen, Joshua K. Michener",
+      "year": 2026,
+      "venue": "bioRxiv",
+      "url": "https://doi.org/10.64898/2026.12.01.770590",
+      "kind": "preprint"
+    },
+    {
+      "title": "Regioselective Biosynthesis of Oligoamides as Precursors for Sequence-Controlled Copolyamides",
+      "authors": "Liangyu Qian, Isaiah T. Dishner, Ruijie Zhu, Nikolas Capra, Dana L. Carper, Nduka Ogbonna, José P. Faria, Vilmos Kertesz, Arvind Ramanathan, Christopher S. Henry, John F. Cahill, Jeffrey C. Foster, Joshua K. Michener",
+      "year": 2026,
+      "venue": "Journal of the American Chemical Society",
+      "url": "https://doi.org/10.1021/jacs.6c17969",
+      "kind": "article"
     },
     {
       "scholar_id": "3KJaM3sAAAAJ:5nxA0vEk-isC",
@@ -20,7 +41,12 @@
       "venue": "Nucleic Acids Research, gkag1123",
       "year": 2026,
       "url": "https://doi.org/10.1093/nar/gkag1123",
-      "kind": "article"
+      "kind": "article",
+      "gallery": {
+        "path": "assets/pubs/modelseed-abstract.png",
+        "label": "Graphical abstract",
+        "source_url": "https://github.com/ModelSEED/ModelSEEDDatabase/blob/master/Papers/NAR_Update_2026/figures/graphical_abstract.pdf"
+      }
     },
     {
       "title": "Bayesian optimization hackathon for chemistry and materials",
@@ -62,6 +88,11 @@
         "source_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11698120/",
         "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11698120/supplementaryFiles",
         "label": "Figure 1 from the paper"
+      },
+      "gallery": {
+        "path": "assets/pubs/compounds-elements.jpg",
+        "label": "Figure 4",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11698120/supplementaryFiles"
       }
     },
     {
@@ -78,6 +109,11 @@
         "source_page": "https://www.nature.com/articles/s42004-023-01090-2",
         "source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs42004-023-01090-2/MediaObjects/42004_2023_1090_Fig1_HTML.png",
         "label": "Figure 1 from the paper"
+      },
+      "gallery": {
+        "path": "assets/pubs/mof-design.png",
+        "label": "Figure 2",
+        "source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs42004-023-01090-2/MediaObjects/42004_2023_1090_Fig2_HTML.png"
       }
     },
     {

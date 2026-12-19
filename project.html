@@ -39,28 +39,56 @@
     </header>
 
     <main id="main-content" class="content">
-<div class="page-heading"><h1>Projects</h1><p>Enzyme design at Argonne, earlier materials projects, and hackathons.</p></div>
+<div class="page-heading"><h1>Projects</h1><p>Select a research project to explore the work and related resources.</p></div>
         <section class="section" data-admin-section="Research"><h2>Research</h2><div class="project-grid">
-            <article class="project-card" id="enzyme-design"><div class="project-body"><h3>Autonomous AI agents for enzyme discovery and design</h3><p>Research with Arvind Ramanathan at Argonne National Laboratory, developing agents for enzyme discovery and structural modeling of enzyme–substrate compatibility.</p><p class="entry-meta">September 2025–present</p></div></article>
-            <article class="project-card"><div class="project-body"><h3>EnzymeAI</h3><p>A web application for protein and enzyme analysis, including sequence properties, structure prediction, and catalytic geometry.</p><div class="project-links"><a href="https://enzymeailab.com" target="_blank" rel="noopener">Website</a></div></div></article>
-
-            <article class="project-card"><figure class="project-paper-figure"><a href="https://www.nature.com/articles/s42004-023-01090-2" target="_blank" rel="noopener"><img src="assets/pubs/comm-chem-park-2024.jpg" alt="Figure 1 from the Communications Chemistry paper" width="320" height="240" loading="lazy"></a><figcaption>Figure 1 from the paper</figcaption></figure><div class="project-body"><h3>Generative models for carbon capture</h3><p>A molecular diffusion framework for designing metal-organic frameworks, combining generation, high-throughput screening, and molecular dynamics.</p><div class="project-links"><a href="https://www.nature.com/articles/s42004-023-01090-2" target="_blank" rel="noopener">Paper</a><a href="https://gitlab.com/ray166/MOF_workflow" target="_blank" rel="noopener">Code</a></div></div></article>
-
-
-            <article class="project-card"><div class="project-body"><h3>Site-specific chemical similarity</h3><p>Exploring chemical similarity at individual sites in crystalline materials to support the search for new compounds.</p><div class="project-links"><a href="https://github.com/Ray16/site-specific-chemical-similarity" target="_blank" rel="noopener">Code</a></div></div></article>
-
-
-            <article class="project-card"><div class="project-body"><h3>Accelerated discovery of i-MAX phases</h3><p>Using high-throughput density functional theory and machine learning to search for thermodynamically stable in-plane ordered MAX phases.</p><div class="project-links"><a href="https://docs.google.com/presentation/d/1jaKJ8S8ZMrHF08aH-ytjrP6J_YNAuWbP6yitD-mxcPw/present" target="_blank" rel="noopener">Slides</a></div></div></article>
-
-
-            <article class="project-card"><div class="project-body"><h3>Polymer coarse-graining</h3><p>Transferable top-down coarse-grained molecular dynamics parameterization for linear polymers (PSED).</p></div></article>
-
-
-            <article class="project-card"><div class="project-body"><h3>Gasoline oxidation &amp; octane numbers</h3><p>Studying relationships between research octane numbers of gasoline surrogates and their high-temperature oxidation characteristics.</p><div class="project-links"><a href="https://arxiv.org/abs/2201.00800" target="_blank" rel="noopener">Preprint</a></div></div></article>
-
-
-            <article class="project-card"><figure class="project-paper-figure"><a href="https://www.nature.com/articles/s41524-023-01068-7" target="_blank" rel="noopener"><img src="assets/pubs/npj-cm-li-2023.jpg" alt="Figure from the npj Computational Materials paper" width="320" height="240" loading="lazy"></a><figcaption>Figure from the paper</figcaption></figure><div class="project-body"><h3>From spinel to perovskite</h3><p>Transfer learning across crystal structures for formation-energy prediction.</p><div class="project-links"><a href="https://www.nature.com/articles/s41524-023-01068-7" target="_blank" rel="noopener">Paper</a></div></div></article>
-
+            <article class="project-card">
+                <details name="research" id="enzyme-design">
+                    <summary><h3>AI agents for enzyme discovery and design<span>How can we assess whether an enzyme fits a particular substrate?</span></h3></summary>
+                    <div class="project-body"><p>At Argonne National Laboratory, I work with Arvind Ramanathan on computational enzyme discovery. My research spans amide synthetases and hydrolases, including studies of AS9 mutations and the reaction preferences of DesD.</p><p class="entry-meta">September 2025–present</p><a href="index.html#about-heading">Research background</a></div>
+                </details>
+            </article>
+            <article class="project-card">
+                <details name="research" id="enzymeai">
+                    <summary><h3>EnzymeAI<span>An interactive workspace for exploring protein sequences and structures.</span></h3></summary>
+                    <div class="project-body"><p>EnzymeAI brings sequence properties, predicted structures and catalytic geometry into one web application. Researchers can move from a protein sequence to a closer look at the arrangement of its active site.</p><div class="project-links"><a href="https://enzymeailab.com" rel="noopener" target="_blank">Website</a></div></div>
+                </details>
+            </article>
+            <article class="project-card">
+                <details name="research" id="mof-design">
+                    <summary><h3>Generative models for carbon capture<span>Designing metal–organic frameworks for direct air capture.</span></h3></summary>
+                    <div class="project-body"><p>At Argonne, I used a diffusion model to generate organic linkers and built a workflow to assemble them into porous frameworks. We combined high-throughput screening and molecular dynamics to evaluate the resulting materials.</p><div class="project-links"><a href="https://www.nature.com/articles/s42004-023-01090-2" rel="noopener" target="_blank">Paper</a><a href="https://gitlab.com/ray166/MOF_workflow" rel="noopener" target="_blank">Code</a></div></div>
+                </details>
+            </article>
+            <article class="project-card">
+                <details name="research" id="chemical-similarity">
+                    <summary><h3>Site-specific chemical similarity<span>How much does an element’s position in a crystal matter?</span></h3></summary>
+                    <div class="project-body"><p>A single similarity score for two elements can hide differences between sites. This project compares elements at individual positions in a crystal to guide the search for substitutions in new compounds.</p><div class="project-links"><a href="https://github.com/Ray16/site-specific-chemical-similarity" rel="noopener" target="_blank">Code</a></div></div>
+                </details>
+            </article>
+            <article class="project-card">
+                <details name="research" id="imax">
+                    <summary><h3>Accelerated discovery of i-MAX phases<span>Searching for stable layered materials with in-plane ordering.</span></h3></summary>
+                    <div class="project-body"><p>With Christopher Wolverton, I screened candidate structures using 7,774 density functional theory calculations. The search identified 295 predicted stable i-MAX phases that had yet to be synthesized at the time of the study.</p><div class="project-links"><a href="https://docs.google.com/presentation/d/1jaKJ8S8ZMrHF08aH-ytjrP6J_YNAuWbP6yitD-mxcPw/present" rel="noopener" target="_blank">Slides</a></div></div>
+                </details>
+            </article>
+            <article class="project-card">
+                <details name="research" id="polymers">
+                    <summary><h3>Polymer coarse-graining<span>Simplifying molecular simulations of linear polymers.</span></h3></summary>
+                    <div class="project-body"><p>Coarse-grained models represent groups of atoms as larger units. This project explores whether parameters fitted to bulk properties can transfer between linear polymers in molecular dynamics simulations (PSED).</p></div>
+                </details>
+            </article>
+            <article class="project-card">
+                <details name="research" id="octane">
+                    <summary><h3>Gasoline oxidation and octane numbers<span>Connecting high-temperature combustion chemistry to fuel performance.</span></h3></summary>
+                    <div class="project-body"><p>I studied gasoline surrogate mixtures and found an inverse relationship between the equilibrium abundance of hydroxyl radicals and the research octane number.</p><div class="project-links"><a href="https://arxiv.org/abs/2201.00800" rel="noopener" target="_blank">Preprint</a></div></div>
+                </details>
+            </article>
+            <article class="project-card">
+                <details name="research" id="crystals">
+                    <summary><h3>From spinel to perovskite<span>Can a model trained on one crystal family predict properties in another?</span></h3></summary>
+                    <div class="project-body"><p>We tested how well formation-energy predictions transfer between spinel and perovskite structures. I used features describing each atom and its surroundings, then compared their predictive performance with Magpie features using XGBoost.</p><div class="project-links"><a href="https://www.nature.com/articles/s41524-023-01068-7" rel="noopener" target="_blank">Paper</a></div></div>
+                </details>
+            </article>
             </div>
         </section><section class="section" data-admin-section="Hackathon"><div class="section-heading"><div><h2>Hackathons</h2></div></div><div class="talk-list">
             <article class="talk-card"><p class="entry-meta">2024</p><h3>AI + Science · Molecular Nexus</h3><p>A collaborative project from the UChicago AI + Science Hackathon.</p><a href="https://github.com/Ray16/ai-sci-hackathon-2024-molecular-nexus" target="_blank" rel="noopener">Project link</a></article>

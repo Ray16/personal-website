@@ -38,8 +38,6 @@ jobs:
         run: |
           python scripts/refresh_thumbnails.py --limit 8
           python scripts/publications.py --render-only
-      - name: Update dated event language
-        run: python scripts/refresh_news.py
       - name: Compile and validate the Overleaf CV
         timeout-minutes: 12
         id: cv
@@ -48,6 +46,8 @@ jobs:
           OVERLEAF_GIT_TOKEN: ${{ secrets.PERMANENT }}
           OVERLEAF_CV_PDF_URL: ${{ secrets.OVERLEAF_CV_PDF_URL }}
         run: bash scripts/compile_cv.sh
+      - name: Check recent CV and catalog publications and dated events
+        run: python scripts/refresh_news.py
       - name: Validate the resulting site
         run: python scripts/check_site.py
       - name: Commit updated public content

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from publications import (ROOT, DATA, OVERRIDES, merge_records, parse_profile,
                           parse_detail, render_page, render_records)
-from refresh_news import refresh
+from refresh_news import refresh, add_publications, publication_entry
 from refresh_thumbnails import find_image
 from sync_cv import validate_pdf, synchronize
 
@@ -84,6 +84,36 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(changed,refresh(changed,date(2026,11,2)))
         month='<p><time datetime="2025-11">November</time> - I started a position.</p>'
         self.assertEqual(month,refresh(month,date(2026,11,2)))
+
+    def test_verified_news_is_ordered_escaped_and_deduplicated(self):
+        source = ('<section class="section news-section">'
+                  '<button class="news-filter-btn" data-year="all">All years</button>'
+                  '<div class="news-year-group" data-year="2026"><h3>2026</h3>'
+                  '<p><time datetime="2026-12-16">Dec 16</time>Example</p>'
+                  '<p><time datetime="2026-12-08">Dec 8</time>Example</p></div></section>')
+        day=date(2026,12,19)
+        doi='10.1234/nar/example'
+        paper={'DOI':doi, 'type':'journal-article', 'title':['Title <example>'],
+               'container-title':['Research & Science'], 'published-online':{'date-parts':[[2026,12,10]]},
+               'author':[{'given':'Ray', 'family':'Zhu'}]}
+        def load(url):
+            return json.dumps({'message':paper})
+        updated=add_publications(source,day,[doi,doi],load)
+        self.assertEqual(updated.count(doi),1)
+        self.assertIn('Title &lt;example&gt;',updated)
+        self.assertLess(updated.index('2026-12-16'),updated.index(doi))
+        self.assertLess(updated.index(doi),updated.index('2026-12-08'))
+        self.assertEqual(updated,add_publications(updated,day,[doi],load))
+        self.assertIsNone(publication_entry(doi,paper,date(2026,12,9)))
+        self.assertIsNone(publication_entry(doi,paper,date(2027,6,1)))
+        self.assertIsNone(publication_entry(doi,dict(paper,author=[{'given':'R','family':'Zhu'}]),day))
+        self.assertIsNone(publication_entry('10.1234/other',paper,day))
+        paper.update({'type':'posted-content','subtype':'preprint','posted':{'date-parts':[[2027,1,1]]},
+                      'institution':[{'name':'bioRxiv'}]})
+        next_year=add_publications(source,date(2027,1,2),[doi],load)
+        self.assertIn('was posted on <em>bioRxiv</em>',next_year)
+        self.assertIn('class="news-year-group" data-year="2027"',next_year)
+        self.assertIn('data-year="2027" aria-pressed="false"',next_year)
 
     def test_bad_cv_download_does_not_replace_the_saved_pdf(self):
         for bad in [b'<html>Log in to Overleaf</html>',b'%PDF-truncated']:

@@ -144,6 +144,16 @@ def authors_html(text):
     return ''.join('<strong>' + escape(part) + '</strong>' if part in {'R Zhu','Ruijie Zhu','Ray Zhu'} else escape(part) for part in parts)
 
 
+def author_line(text):
+    names = text.split(', ')
+    full = f'<p class="pub-authors">{authors_html(text)}</p>'
+    if len(names) <= 8 or 'et al' in text or '…' in text or '...' in text:
+        return full
+    preview = authors_html(', '.join(names[:3]))
+    return (f'<details class="author-list"><summary><span>{preview}, et al. </span>'
+            f'Authors ({len(names)})</summary>{full}</details>')
+
+
 def render_records(records):
     lines=[]
     year=None
@@ -166,7 +176,7 @@ def render_records(records):
         lines.extend([
             '                <div class="pub-body">',
             f'                    <h3 class="pub-title"><a href="{escape(url,quote=True)}" target="_blank" rel="noopener">{escape(entry["title"])}</a></h3>',
-            f'                    <p class="pub-authors">{authors_html(entry["authors"])}</p>',
+            f'                    {author_line(entry["authors"])}',
             f'                    <p class="pub-meta">{escape(entry["venue"])} · {year}{tag}</p>',
             '                </div>',
             '            </article>'])

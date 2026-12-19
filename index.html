@@ -69,7 +69,6 @@
                     <h1 id="intro-title">Ruijie (Ray) Zhu</h1>
                     <p class="affiliation">PhD student in Molecular Engineering<br><a href="https://pme.uchicago.edu/">University of Chicago</a></p>
                     <p>At Argonne National Laboratory, I work with Arvind Ramanathan to build <a href="project.html#enzyme-design">AI agents for enzyme discovery and design</a>.</p>
-                    <p>My earlier research focused on porous materials for carbon capture and computational methods for predicting stable compounds.</p>
                     <div class="social-links" aria-label="Profiles and CV">
                         <a class="button button-primary" href="assets/pdfs/Resume.pdf" target="_blank" rel="noopener">View CV (PDF)</a>
                         <a href="https://scholar.google.com/citations?user=3KJaM3sAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
@@ -83,22 +82,67 @@
                     </div>
                 </div>
                 <figure class="intro-photo">
+                    <svg class="lattice" viewBox="0 0 380 330" aria-hidden="true" fill="none" stroke="currentColor">
+                        <path d="M8 124 39 106 39 70 70 52 101 70 101 106 70 124 39 106 M70 52V16 M101 70 132 52 M248 278 279 260 310 278 341 260 341 224 310 206 279 224 279 260 M341 224 372 206 M310 278V314"/>
+                        <g fill="currentColor">
+                            <circle cx="39" cy="106" r="4"/><circle cx="70" cy="52" r="5"/><circle cx="8" cy="124" r="2"/><circle cx="70" cy="16" r="2"/>
+                            <circle cx="341" cy="224" r="4"/><circle cx="310" cy="278" r="5"/><circle cx="372" cy="206" r="2"/><circle cx="310" cy="314" r="2"/>
+                        </g>
+                    </svg>
                     <picture><img src="assets/photos/profile.png" alt="Ruijie (Ray) Zhu" width="1280" height="1273" fetchpriority="high"></picture>
                 </figure>
             </div>
         </section>
 
-        <section class="section selected-section" aria-labelledby="selected-heading">
+        <section id="selected-publications" class="section selected-section" aria-labelledby="selected-heading">
             <div class="section-heading"><h2 id="selected-heading">Selected publications</h2><a href="publications.html">All publications</a></div>
             <ul class="selected-papers">
-                <li><time>2026</time><div><a href="https://doi.org/10.1093/nar/gkag1123" target="_blank" rel="noopener">The ModelSEED Biochemistry Database, 2026 update: grading multi-source thermodynamics</a><p>A Freiburger, J P Faria, <strong>Ray Zhu</strong>, et al. · <em>Nucleic Acids Research</em></p></div></li>
-                <li><time>2026</time><div><a href="https://doi.org/10.1021/jacs.5c18608" target="_blank" rel="noopener">Discovery of stacking heterogeneity, layer buckling, and residual water in COF-999-NH2 and implications on CO2 capture</a><p>H Daglar, Z Zhou, <strong>R Zhu</strong>, et al. · <em>Journal of the American Chemical Society</em></p></div></li>
-                <li><time>2025</time><div><a href="https://www.science.org/doi/full/10.1126/sciadv.adq1431" target="_blank" rel="noopener">Wide-ranging predictions of new stable compounds powered by recommendation engines</a><p>SD Griesemer, B Baldassarri, <strong>R Zhu</strong>, et al. · <em>Science Advances</em></p></div></li>
-                <li><time>2024</time><div><a href="https://www.nature.com/articles/s42004-023-01090-2" target="_blank" rel="noopener">A generative artificial intelligence framework based on a molecular diffusion model for the design of metal-organic frameworks for carbon capture</a><p>H Park, X Yan, <strong>R Zhu</strong>, et al. · <em>Communications Chemistry</em></p></div></li>
+                <li>
+                    <a href="assets/pubs/modelseed-abstract.png" class="paper-art" aria-label="Enlarge graphical abstract for How ModelSEED grades thermodynamic data" data-caption="Graphical abstract">
+                        <img src="assets/pubs/modelseed-abstract.png" width="1550" height="620" alt="ModelSEED combines experimental and computational estimates and assigns a confidence grade." loading="lazy">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <p class="paper-venue">Nucleic Acids Research <time>2026</time></p>
+                    <h3><a href="https://doi.org/10.1093/nar/gkag1123" target="_blank" rel="noopener" title="The ModelSEED Biochemistry Database, 2026 update: grading multi-source thermodynamics">How ModelSEED grades thermodynamic data</a></h3>
+                    <p>A Freiburger, J P Faria, <strong>Ray Zhu</strong>, et al.</p>
+                </li>
+                <li>
+                    <a href="assets/pubs/cof999-toc.png" class="paper-art" aria-label="Enlarge toc graphic for Layer stacking, buckling and water in COF-999 for carbon capture" data-caption="TOC graphic">
+                        <img src="assets/pubs/cof999-toc.png" width="1016" height="550" alt="Three structural features of COF-999 before polymerization, showing stacking, buckling and residual water." loading="lazy">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <p class="paper-venue">Journal of the American Chemical Society <time>2026</time></p>
+                    <h3><a href="https://doi.org/10.1021/jacs.5c18608" target="_blank" rel="noopener" title="Discovery of stacking heterogeneity, layer buckling, and residual water in COF-999-NH2 and implications on CO2 capture">Layer stacking, buckling and water in COF-999 for carbon capture</a></h3>
+                    <p>H Daglar, Z Zhou, <strong>R Zhu</strong>, et al.</p>
+                </li>
+                <li>
+                    <a href="assets/pubs/compounds-elements.jpg" class="paper-art" aria-label="Enlarge figure 4 for Predicting stable compounds with recommendation engines" data-caption="Figure 4">
+                        <img src="assets/pubs/compounds-elements.jpg" width="695" height="781" alt="Two periodic tables compare element counts for ICSD and non-ICSD compounds." loading="lazy">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <p class="paper-venue">Science Advances <time>2025</time></p>
+                    <h3><a href="https://www.science.org/doi/full/10.1126/sciadv.adq1431" target="_blank" rel="noopener" title="Wide-ranging predictions of new stable compounds powered by recommendation engines">Predicting stable compounds with recommendation engines</a></h3>
+                    <p>SD Griesemer, B Baldassarri, <strong>R Zhu</strong>, et al.</p>
+                </li>
+                <li>
+                    <a href="assets/pubs/mof-design.png" class="paper-art" aria-label="Enlarge figure 2 for Designing porous materials for carbon capture with generative AI" data-caption="Figure 2">
+                        <img src="assets/pubs/mof-design.png" width="1200" height="794" alt="Six molecular structures of metal–organic frameworks from the study." loading="lazy">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <p class="paper-venue">Communications Chemistry <time>2024</time></p>
+                    <h3><a href="https://www.nature.com/articles/s42004-023-01090-2" target="_blank" rel="noopener" title="A generative artificial intelligence framework based on a molecular diffusion model for the design of metal-organic frameworks for carbon capture">Designing porous materials for carbon capture with generative AI</a></h3>
+                    <p>H Park, X Yan, <strong>R Zhu</strong>, et al.</p>
+                </li>
             </ul>
+            <dialog class="paper-view" aria-labelledby="paper-title">
+                <form method="dialog"><button aria-label="Close graphic" autofocus>×</button></form>
+                <a class="paper-stage" target="_blank" rel="noopener" aria-label="Open full-size graphic"></a>
+                <p class="paper-credit"></p>
+                <h3 id="paper-title"><a target="_blank" rel="noopener"></a></h3>
+            </dialog>
         </section>
 
-        <section class="section news-section">
+        <section id="news" class="section news-section">
             <div class="section-heading"><h2 class="news-title">News</h2></div>
 
             <div class="news-filter" role="group" aria-label="Filter news by year">
@@ -113,7 +157,10 @@
 
             <div class="news-year-group" data-year="2026">
                 <h3 class="news-year">2026</h3>
-                <p><time datetime="2026-09-17">Sept 17</time> - Our preprint, "The ModelSEED Biochemistry Database, 2026 update: grading multi-source thermodynamics," was posted on bioRxiv. <a href="https://www.biorxiv.org/content/10.64898/2026.09.15.751859.abstract" target="_blank" rel="noopener">Preprint</a></p>
+                <p><time datetime="2026-12-16">Dec 16</time> - <em>JACS</em> published our work on <a href="https://doi.org/10.1021/jacs.6c17969" target="_blank" rel="noopener">oligoamides for sequence-controlled copolyamides</a>.</p>
+                <p><time datetime="2026-12-08">Dec 8</time> - Our <a href="https://doi.org/10.1093/nar/gkag1123" target="_blank" rel="noopener">2026 ModelSEED database update</a> appeared in <em>Nucleic Acids Research</em>.</p>
+                <p><time datetime="2026-12-03">Dec 3</time> - We shared a <em>bioRxiv</em> preprint on <a href="https://doi.org/10.64898/2026.12.01.770590" target="_blank" rel="noopener">microbial synthesis of nylon precursors</a>.</p>
+                <p><time datetime="2026-09-17">Sept 17</time> - We posted the <a href="https://www.biorxiv.org/content/10.64898/2026.09.15.751859.abstract" target="_blank" rel="noopener">ModelSEED preprint</a> on <em>bioRxiv</em>.</p>
                 <p><time datetime="2026-07-20">July 20-24</time> - I attended the 2026 Deep Learning for Science (DL4SCI) Summer School hosted by Computing Sciences at Berkeley Lab. <a href="https://dl4sci-school.lbl.gov/home" target="_blank" rel="noopener">Website</a></p>
                 <p><time datetime="2026-03-23">Mar 23</time> - I started working as a teaching assistant for the course MENG 24400 Chemical Kinetics and Reaction Engineering.</p>
                 <p><time datetime="2026-03-22">Mar 22-23</time> - I presented a poster at the NRT annual meeting at the Colorado School of Mines.</p>
@@ -267,7 +314,7 @@
         </section>
         <section class="section about-section" aria-labelledby="about-heading">
             <h2 id="about-heading">Research background</h2>
-            <p>My current research focuses on <a href="project.html#enzyme-design">computational enzyme discovery and design</a>. At Argonne National Laboratory, I work with Arvind Ramanathan to develop AI agents that help identify candidate enzymes and assess how well their structures accommodate particular substrates.</p>
+            <p>My <a href="project.html#enzyme-design">computational enzyme research</a> at Argonne focuses on how enzymes recognize their substrates. I develop AI agents to identify candidates and assess their structural fit.</p>
             <p>I’ve applied this approach to amide synthetases and hydrolases. In related modeling studies, I investigated how mutations affect the amide synthetase AS9 and why another synthetase, DesD, favors one reaction site over another.</p>
             <p>Before turning to enzymes, I studied porous frameworks for carbon capture with Laura Gagliardi and used high-throughput calculations to predict stable compounds with Christopher Wolverton.</p>
             <details class="career-details"><summary>Research appointments</summary><div class="career-content">

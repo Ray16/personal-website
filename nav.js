@@ -151,3 +151,44 @@
         main.focus({ preventScroll: true });
     });
 })();
+
+(function () {
+    'use strict';
+    const viewer = document.querySelector('.paper-view');
+    if (viewer && viewer.showModal) {
+        document.querySelectorAll('.paper-art').forEach(function (art) {
+            art.addEventListener('click', function (event) {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                const card = art.closest('li');
+                const paper = card.querySelector('h3 a');
+                const link = viewer.querySelector('h3 a');
+                link.textContent = paper.title;
+                link.href = paper.href;
+                viewer.querySelector('.paper-credit').textContent =
+                    art.dataset.caption + ' · ' + card.querySelector('.paper-venue').textContent;
+                const image = art.querySelector('img').cloneNode();
+                image.loading = 'eager';
+                const stage = viewer.querySelector('.paper-stage');
+                stage.href = art.href;
+                stage.replaceChildren(image);
+                viewer.showModal();
+            });
+        });
+        viewer.addEventListener('click', function (event) {
+            if (event.target !== viewer) return;
+            const box = viewer.getBoundingClientRect();
+            if (event.clientX < box.left || event.clientX > box.right ||
+                event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+        });
+    }
+    function openProject() {
+        const project = document.getElementById(location.hash.slice(1));
+        if (project && project.matches('.project-card details')) {
+            project.open = true;
+            project.scrollIntoView({block: 'start', behavior: 'instant'});
+        }
+    }
+    openProject();
+    window.addEventListener('hashchange', openProject);
+})();
