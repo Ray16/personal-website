@@ -86,7 +86,7 @@
         }
         filters.addEventListener('click', function (e) {
             var button = e.target.closest('button[data-year]');
-            if (button) filterNews(button.dataset.year);
+            if (button && button.getAttribute('aria-pressed') !== 'true') filterNews(button.dataset.year);
         });
         document.querySelectorAll('.news-section p > time').forEach(function (time) {
             var next = time.nextSibling;
@@ -106,12 +106,15 @@
     var copyEmail = document.getElementById('copy-email');
     var emailStatus = document.getElementById('email-status');
     if (email && copyEmail && emailStatus) {
+        var clearStatus;
         copyEmail.hidden = false;
         copyEmail.addEventListener('click', async function () {
+            clearTimeout(clearStatus);
             var address = email.textContent.trim();
             try {
                 await navigator.clipboard.writeText(address);
                 emailStatus.textContent = 'Email address copied.';
+                clearStatus = setTimeout(function () { emailStatus.textContent = ''; }, 3000);
             } catch (_) {
                 var selection = window.getSelection();
                 var range = document.createRange();

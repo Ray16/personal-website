@@ -62,6 +62,9 @@ with sync_playwright() as p:
     if OUT: page.screenshot(path=str(OUT/'index-dark.png'),full_page=True)
     print('Theme persistence checked',flush=True)
     assert page.locator('.intro-text').evaluate('(el)=>getComputedStyle(el).animationName')=='none'
+    page.locator('.career-details summary').click()
+    assert page.locator('.career-content').evaluate('(el)=>getComputedStyle(el).animationName')=='none'
+    assert page.locator('.nav-links a.active').evaluate('(el)=>getComputedStyle(el,"::after").transitionDuration')=='0s'
     print('Reduced motion checked',flush=True)
     context=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844})
     fallback=context.new_page();fallback.goto(BASE+'/index.html',wait_until='networkidle')
@@ -74,6 +77,18 @@ with sync_playwright() as p:
     normal_page.goto(BASE+'/index.html',wait_until='networkidle')
     assert normal_page.locator('.intro-text').evaluate('(el)=>getComputedStyle(el).animationName')=='none'
     assert normal_page.locator('html').get_attribute('data-theme')=='light'
+    # Both CV actions and the inline viewer should always serve the same PDF.
+    cv_url=normal_page.locator('.intro-text .button-primary').evaluate('(a)=>a.href')
+    normal_page.locator('.career-details summary').click()
+    assert normal_page.locator('.career-content').is_visible()
+    normal_page.locator('.site-nav a[href="resume.html"]').click()
+    normal_page.wait_for_url('**/resume.html')
+    assert normal_page.locator('.resume-embed').evaluate('(el)=>el.src')==cv_url
+    assert normal_page.locator('.resume-section a[download]').evaluate('(a)=>a.href')==cv_url
+    assert normal_page.locator('.resume-section .button-primary').evaluate('(a)=>a.href')==cv_url
+    response=normal_page.request.get(cv_url)
+    assert response.ok and response.body().startswith(b'%PDF-')
+    print('Career details, page navigation and CV actions checked',flush=True)
     normal.close()
     blocked=browser.new_context(color_scheme='dark')
     blocked.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}})")
