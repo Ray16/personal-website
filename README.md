@@ -40,6 +40,10 @@ The daily GitHub Actions job runs `scripts/compile_cv.sh` for [Resume](https://w
 
 The job extracts `Resume.tex` and `my_cv.cls` in a temporary directory and runs pdfLaTeX twice with shell escape disabled. Adjust the file list if the project gains dependencies. The source and logs stay off the public site. The updater checks PDF structure, page count, name, university email and education before replacing the PDF. A failed build retains the previous CV and reports a workflow failure. The legacy `OVERLEAF_CV_PDF_URL` secret is used only if the Git token is absent.
 
+### Checking a release
+
+Each successful Pages deployment verifies the SHA-256 digests of the public homepage and CV against the tested files. Use the links in the Actions run summary to see that revision immediately. The staged HTML uses content-based version parameters for the CV, scripts, styles and favicon, so existing bookmarks remain usable. The regular homepage URL can stay cached for ten minutes. Use a hard refresh to recheck it.
+
 ## Local preview and validation
 
 ```sh

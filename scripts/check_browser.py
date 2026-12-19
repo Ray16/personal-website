@@ -19,9 +19,9 @@ with sync_playwright() as p:
     for width in [1440,1024,768,600,390,320]:
         page.set_viewport_size({'width':width,'height':1000})
         for name in ['index.html','publications.html','project.html','poster.html','presentation.html','hobby.html','link.html','resume.html']:
-            page.goto(BASE+'/'+name,wait_until='networkidle')
+            page.goto(BASE+'/'+name,wait_until='load')
             page.emulate_media(reduced_motion='reduce')
-            page.wait_for_timeout(100)
+            page.evaluate('document.fonts.ready.then(() => true)')
             assert page.locator('h1').count()==1,(name,'h1')
             overflow=page.evaluate('document.documentElement.scrollWidth > window.innerWidth')
             if overflow: failures.append(f'{name} overflows at {width}px')
@@ -33,7 +33,7 @@ with sync_playwright() as p:
                 page.screenshot(path=str(OUT/f'{name[:-5]}-{width}.png'),full_page=True)
         print('Layout checked:',width,flush=True)
     page.set_viewport_size({'width':390,'height':844})
-    page.goto(BASE+'/index.html',wait_until='networkidle')
+    page.goto(BASE+'/index.html',wait_until='load')
     assert page.locator('.news-year-group p:visible').count()==6
     for year in ['2026','2025','2024','2023','2022','all','recent']:
         page.locator(f'button[data-year="{year}"]').click()
@@ -54,10 +54,10 @@ with sync_playwright() as p:
     print('Mobile navigation checked',flush=True)
     page.locator('#theme-toggle').click()
     expected=page.locator('html').get_attribute('data-theme')
-    page.reload(wait_until='networkidle')
+    page.reload(wait_until='load')
     assert page.locator('html').get_attribute('data-theme')==expected
     page.set_viewport_size({'width':1440,'height':1000})
-    page.goto(BASE+'/index.html',wait_until='networkidle')
+    page.goto(BASE+'/index.html',wait_until='load')
     page.evaluate("document.documentElement.setAttribute('data-theme','dark')")
     if OUT: page.screenshot(path=str(OUT/'index-dark.png'),full_page=True)
     print('Theme persistence checked',flush=True)
@@ -67,14 +67,14 @@ with sync_playwright() as p:
     assert page.locator('.nav-links a.active').evaluate('(el)=>getComputedStyle(el,"::after").transitionDuration')=='0s'
     print('Reduced motion checked',flush=True)
     context=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844})
-    fallback=context.new_page();fallback.goto(BASE+'/index.html',wait_until='networkidle')
+    fallback=context.new_page();fallback.goto(BASE+'/index.html',wait_until='load')
     assert fallback.get_by_role('link',name='Publications',exact=True).is_visible()
     assert fallback.locator('.news-year-group p:visible').count()>6
     print('No-JavaScript access checked',flush=True)
     context.close()
     normal=browser.new_context(reduced_motion='no-preference',color_scheme='light')
     normal_page=normal.new_page()
-    normal_page.goto(BASE+'/index.html',wait_until='networkidle')
+    normal_page.goto(BASE+'/index.html',wait_until='load')
     assert normal_page.locator('.intro-text').evaluate('(el)=>getComputedStyle(el).animationName')=='none'
     assert normal_page.locator('html').get_attribute('data-theme')=='light'
     # Both CV actions and the inline viewer should always serve the same PDF.
@@ -93,7 +93,7 @@ with sync_playwright() as p:
     blocked=browser.new_context(color_scheme='dark')
     blocked.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}})")
     blocked_page=blocked.new_page()
-    blocked_page.goto(BASE+'/index.html',wait_until='networkidle')
+    blocked_page.goto(BASE+'/index.html',wait_until='load')
     assert blocked_page.locator('html').get_attribute('data-theme')=='light'
     blocked_page.locator('#theme-toggle').click()
     assert blocked_page.locator('html').get_attribute('data-theme')=='dark'
