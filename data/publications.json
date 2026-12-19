@@ -19,8 +19,8 @@
       "authors": "Andrew Freiburger, José P Faria, Ray Zhu, Janaka N Edirisinghe, Filipe Liu, Cooper Taylor, Vibhav Setlur, Robert T Giessmann, Moritz E Beber, Elad Noor, Vikas Upadhyay, Mohit Anand, Costas D Maranas, Sebastian Huß, Zoran Nikoloski, Adam P Arkin, Robert W Cottingham, Elisha M Wood-Charlson, Arvind Ramanathan, Christopher S Henry, Samuel MD Seaver",
       "venue": "Nucleic Acids Research, gkag1123",
       "year": 2026,
-      "url": "https://www.biorxiv.org/content/10.64898/2026.09.15.751859.abstract",
-      "kind": "preprint"
+      "url": "https://doi.org/10.1093/nar/gkag1123",
+      "kind": "article"
     },
     {
       "title": "Bayesian optimization hackathon for chemistry and materials",

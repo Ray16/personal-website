@@ -40,12 +40,14 @@ jobs:
           python scripts/publications.py --render-only
       - name: Update dated event language
         run: python scripts/refresh_news.py
-      - name: Refresh the compiled CV when configured
+      - name: Compile and validate the Overleaf CV
+        timeout-minutes: 12
         id: cv
         continue-on-error: true
         env:
+          OVERLEAF_GIT_TOKEN: ${{ secrets.PERMANENT }}
           OVERLEAF_CV_PDF_URL: ${{ secrets.OVERLEAF_CV_PDF_URL }}
-        run: python scripts/sync_cv.py
+        run: bash scripts/compile_cv.sh
       - name: Validate the resulting site
         run: python scripts/check_site.py
       - name: Commit updated public content
@@ -57,7 +59,7 @@ jobs:
           else
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Update publications and dated content from verified sources'
+            git commit -m 'Refresh website content and CV from verified sources'
             git pull --rebase origin main
             git push origin main
             echo "changed=true" >> "$GITHUB_OUTPUT"

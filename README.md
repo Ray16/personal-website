@@ -14,7 +14,7 @@ A static academic homepage with larger text, a light default theme, and optional
 - `project.html`: current enzyme-design work, EnzymeAI, and earlier projects. Images are used only where an actual paper image is available; no synthesized thumbnails or filler artwork are used.
 - `poster.html` and `presentation.html`: poster and presentation records, including the 2026 school and NRT meeting. No poster image is invented when the original is unavailable.
 - `hobby.html` and `link.html`: personal interests and resources.
-- `assets/pdfs/Resume.pdf`: the latest local compiled CV found during the update, compiled October 16, 2026. It is not being represented as a live Overleaf connection.
+- `assets/pdfs/Resume.pdf`: the validated CV published from Overleaf.
 
 Paper images retain the original content and are only resized for display. Their source page, image/archive URL, and figure label are retained with each publication. TOC graphics are preferred when accessible; ordinary paper figures are labeled as figures. Unavailable images are omitted.
 
@@ -26,7 +26,7 @@ The public Scholar profile is accessible from the user’s computer but returned
 
 The computer needs to be awake and online, with the existing GitHub credential available. A missed calendar run is normally coalesced by launchd when the computer wakes. Logs are in `~/Library/Logs/PersonalWebsiteSync.log`. The installed schedule points to this checkout and its existing `.venv-scrape` environment; moving either requires updating the schedule. To test read access without writes, run `.venv-scrape/bin/python scripts/local_update.py --check`.
 
-`.github/workflows/update-content.yml` independently runs daily at 10:23 UTC. It updates explicit attendance/presentation wording after the event ends, refreshes the compiled CV when its source has been configured, validates changes, commits them, and dispatches deployment. Cloud Scholar reads remain opt-in through the repository variable `SCHOLAR_SYNC_ON_GITHUB=true`; they are disabled by default because the runner was blocked in testing.
+`.github/workflows/update-content.yml` independently runs daily at 10:23 UTC. It updates explicit attendance/presentation wording after the event ends, compiles and validates the CV from Overleaf, validates changes, commits them, and dispatches deployment. Cloud Scholar reads remain opt-in through the repository variable `SCHOLAR_SYNC_ON_GITHUB=true`; they are disabled by default because the runner was blocked in testing.
 
 Source failures never erase existing papers or the saved CV. Missing images are omitted rather than invented. Exclusions in `data/publication-overrides.json` keep superseded preprints and separately listed posters out of the main paper list.
 
@@ -34,13 +34,11 @@ For news, same-month and cross-month date ranges are supported. A `data-end-date
 
 The cloud workflow explicitly dispatches deployment because pushes made with `GITHUB_TOKEN` do not trigger push workflows. GitHub allows `workflow_dispatch` from that token: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow.
 
-### Overleaf CV configuration — still pending
+### Overleaf CV
 
-Requested source project: https://www.overleaf.com/project/63d321d7517db7dd0042fa1f.
+The daily GitHub Actions job runs `scripts/compile_cv.sh` for [Resume](https://www.overleaf.com/project/63d321d7517db7dd0042fa1f). The repository Actions secret `PERMANENT` holds the Overleaf Git token. Renew it in place if authentication expires. Use **Update dated content and CV** under Actions for an immediate refresh.
 
-The project editor URL returned an access error. A read-only share link or accessible compiled-PDF URL is still needed to verify and finish the Overleaf connection. No account password or session cookie is stored in this repository.
-
-Once a stable compiled-PDF URL has been verified, store it as the repository Actions secret `OVERLEAF_CV_PDF_URL`. The updater validates the PDF structure, page count, name, email address, and education section before atomically replacing the saved CV. A login page, expired download, wrong document, or corrupted PDF leaves the saved CV intact. Keep token-bearing URLs in the secret rather than committing them to source.
+The job extracts `Resume.tex` and `my_cv.cls` in a temporary directory and runs pdfLaTeX twice with shell escape disabled. Adjust the file list if the project gains dependencies. The source and logs stay off the public site. The updater checks PDF structure, page count, name, university email and education before replacing the PDF. A failed build retains the previous CV and reports a workflow failure. The legacy `OVERLEAF_CV_PDF_URL` secret is used only if the Git token is absent.
 
 ## Local preview and validation
 

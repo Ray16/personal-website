@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Download a compiled CV from an explicitly configured HTTPS PDF URL."""
+"""Validate and publish a compiled CV from a local build or an HTTPS URL."""
+import argparse
 from io import BytesIO
 import os
 from pathlib import Path
@@ -31,11 +32,19 @@ def synchronize(url,target=None,loader=fetch):
     with tempfile.NamedTemporaryFile(dir=target.parent,suffix='.pdf',delete=False) as temp:
         temp.write(content)
         path=Path(temp.name)
+    path.chmod(0o644)
     path.replace(target)
     return True,pages
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--file', type=Path)
+    args=parser.parse_args()
+    if args.file:
+        changed,pages=synchronize(args.file,loader=Path.read_bytes)
+        print(f'CV {"updated" if changed else "unchanged"}: {pages} validated pages.')
+        return
     url=os.environ.get('OVERLEAF_CV_PDF_URL','').strip()
     if not url:
         print('CV sync not configured: an accessible compiled-PDF URL is still needed. Existing CV retained.')

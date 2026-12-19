@@ -2,11 +2,12 @@
     color-scheme: light;
     --accent: #800020;
     --accent-hover: #510015;
-    --ink: #242424;
-    --muted: #626262;
+    --ink: #202635;
+    --muted: #596273;
     --paper: #fff;
     --surface: #fff;
-    --line: #e3e3e3;
+    --line: #dce0e6;
+    --display: Georgia, 'Times New Roman', serif;
     --font-body: 'Open Sans', Arial, sans-serif;
     --content-width: 960px;
 }
@@ -37,7 +38,7 @@ h3 { font-size: 16px; margin-bottom: 10px; }
 [hidden] { display: none !important; }
 .skip-to-content { position: fixed; top: -100px; left: 20px; padding: 10px 16px; background: var(--paper); z-index: 200; }
 .skip-to-content:focus { top: 8px; }
-.site-header { border-bottom: 1px solid var(--line); transition: border-color .25s ease; }
+.site-header { border-top: 3px solid var(--accent); border-bottom: 1px solid var(--line); transition: border-color .25s ease; }
 .header-inner { max-width: 1024px; padding: 0 32px; min-height: 80px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; }
 .site-title { color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .site-nav { display: flex; align-items: center; gap: 24px; }
@@ -58,18 +59,23 @@ h3 { font-size: 16px; margin-bottom: 10px; }
 .section-heading a { font-size: 13px; }
 .entry-meta { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
 .intro-section { margin-bottom: 44px; }
-.intro-layout { display: grid; grid-template-columns: minmax(0,1fr) 200px; gap: 48px; align-items: start; }
-.intro-text h1 { margin-bottom: 20px; }
-.intro-photo img { width: 200px; height: auto; object-fit: contain; border-radius: 0; }
-.social-links { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0 12px; font-size: 13px; }
+.intro-layout { display: grid; grid-template-columns: minmax(0,1fr) 28%; gap: 7%; align-items: center; }
+.intro-text h1 { font-size: clamp(38px, 5vw, 58px); letter-spacing: -.045em; margin-bottom: 12px; }
+.intro-text .affiliation { line-height: 1.5; font-weight: 600; margin-bottom: 22px; }
+.affiliation a { text-decoration: none; color: var(--accent); }
+.affiliation a:hover { text-decoration: underline; }
+.intro-photo img { width: 100%; height: auto; object-fit: contain; border-radius: 0; }
+.social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 21px; margin: 24px 0 16px; font-size: 13px; }
 .email-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; }
 #copy-email { border: 1px solid var(--line); padding: 2px 9px; border-radius: 3px; font-size: 11px; background: transparent; color: var(--muted); }
 #copy-email:hover { color: var(--accent); border-color: var(--accent); }
 #email-status { color: var(--muted); font-size: 11px; }
 .selected-papers { list-style: none; margin: 0; padding: 0; }
-.selected-papers li { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.selected-papers li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .selected-papers li:last-child { border-bottom: 0; padding-bottom: 0; }
-.selected-papers a { color: var(--ink); }
+.selected-papers time { color: var(--accent); font: 20px/1.45 var(--display); }
+.selected-papers a { color: var(--ink); font-size: 17px; font-weight: 600; text-decoration: none; }
+.selected-papers a:hover { text-decoration: underline; }
 .selected-papers a:hover { color: var(--accent); }
 .selected-papers p { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
 .selected-section, .news-section, .about-section { border-top: 1px solid var(--line); padding-top: 30px; }
@@ -129,7 +135,9 @@ summary { cursor: pointer; font-size: 13px; padding: 14px 0; }
 .personal-best { margin: 30px 0; }
 .best-list { list-style: none; padding: 0; margin: 0; max-width: 320px; }
 .best-list li { display: flex; justify-content: space-between; gap: 32px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.button { display: inline-block; padding: 8px 15px; border: 1px solid var(--line); border-radius: 3px; font-size: 13px; }
+.button-primary { background: var(--accent); color: var(--paper); }
+.button-primary:hover { background: var(--accent-hover); color: var(--paper); }
+.button { display: inline-block; text-decoration: none; font-weight: 600; padding: 8px 15px; border: 1px solid var(--line); border-radius: 3px; font-size: 13px; }
 .resume-embed { width: 100%; height: 80vh; min-height: 450px; border: 1px solid var(--line); margin-top: 20px; }
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: 11px; color: var(--muted); }
 .footer-inner { width: min(var(--content-width), calc(100% - 64px)); margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
@@ -185,12 +193,12 @@ summary { cursor: pointer; font-size: 13px; padding: 14px 0; }
     .pub-item, .project-card, .poster-card { break-inside: avoid; }
 }
 /* Readable text sizes throughout the site. */
-body { font-size: 17px; line-height: 1.8; }
-h1 { font-size: 34px; }
-h2 { font-size: 24px; }
+body { font-size: 16px; line-height: 1.7; }
+h1 { font: 400 clamp(36px, 4vw, 46px)/1.12 var(--display); }
+h2 { font: 400 30px/1.2 var(--display); }
 h3 { font-size: 18px; }
-.site-title { font-size: 20px; }
-.nav-links a { font-size: 13px; }
+.site-title { font: bold 24px var(--display); color: var(--accent); letter-spacing: -.04em; }
+.nav-links a { font-size: 14px; font-weight: 500; }
 .social-links, .email-contact { font-size: 15px; }
 #copy-email { font-size: 13px; padding: 3px 10px; }
 #email-status, .news-status { font-size: 13px; }
@@ -210,7 +218,12 @@ h3 { font-size: 18px; }
 .race-grid p, .personal-best p, .career-content p, summary { font-size: 14px; }
 .site-footer { font-size: 12px; }
 @media (max-width: 540px) {
-    h1 { font-size: 30px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 26px; }
+    .intro-layout { gap: 16px; }
+    .social-links { gap: 12px 16px; font-size: 14px; }
+    .selected-papers li { grid-template-columns: 1fr; gap: 4px; }
+    .selected-papers time { font-size: 17px; }
     .intro-text p { font-size: 16px; }
 }
 
