@@ -35,6 +35,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':390,'height':844})
     page.goto(BASE+'/index.html',wait_until='load')
     assert page.locator('.news-year-group p:visible').count()==6
+    assert page.locator('.bond-light').evaluate('(el)=>getComputedStyle(el).display')=='none'
     gallery=page.locator('.paper-art')
     assert gallery.count()==4
     for art in gallery.all():
@@ -100,6 +101,16 @@ with sync_playwright() as p:
     normal_page.goto(BASE+'/index.html',wait_until='load')
     assert normal_page.locator('.intro-text').evaluate('(el)=>getComputedStyle(el).animationName')=='none'
     assert normal_page.locator('html').get_attribute('data-theme')=='light'
+    assert normal_page.locator('.bond-light').evaluate('(el)=>getComputedStyle(el).animationName')=='signal'
+    normal_page.locator('.paper-art').first.click()
+    normal_page.keyboard.press('ArrowLeft')
+    assert normal_page.locator('.paper-position').inner_text()=='4 / 4'
+    normal_page.get_by_role('button',name='Next graphic').click()
+    assert normal_page.locator('.paper-position').inner_text()=='1 / 4'
+    normal_page.keyboard.press('ArrowRight')
+    assert normal_page.locator('.paper-stage img').get_attribute('src')==normal_page.locator('.paper-art').nth(1).get_attribute('href')
+    normal_page.get_by_role('button',name='Close graphic').click()
+    print('Animated gallery controls and reduced-motion alternative checked',flush=True)
     # Both CV actions and the inline viewer should always serve the same PDF.
     cv_url=normal_page.locator('.intro-text .button-primary').evaluate('(a)=>a.href')
     normal_page.locator('.career-details summary').click()

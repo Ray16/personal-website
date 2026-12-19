@@ -156,25 +156,74 @@
     'use strict';
     const viewer = document.querySelector('.paper-view');
     if (viewer && viewer.showModal) {
-        document.querySelectorAll('.paper-art').forEach(function (art) {
+        const gallery = Array.from(document.querySelectorAll('.paper-art'));
+        const stage = viewer.querySelector('.paper-stage');
+        const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+        let current = 0;
+
+        function display(index, direction = 0) {
+            current = (index + gallery.length) % gallery.length;
+            const art = gallery[current];
+            const card = art.closest('li');
+            const paper = card.querySelector('h3 a');
+            const link = viewer.querySelector('h3 a');
+            link.textContent = paper.title;
+            link.href = paper.href;
+            viewer.querySelector('.paper-position').textContent = (current + 1) + ' / ' + gallery.length;
+            viewer.querySelector('.paper-credit').textContent =
+                art.dataset.caption + ' · ' + card.querySelector('.paper-venue').textContent;
+            const image = art.querySelector('img').cloneNode();
+            image.loading = 'eager';
+            stage.href = art.href;
+            stage.replaceChildren(image);
+            if (!viewer.open) viewer.showModal();
+            viewer.scrollTop = 0;
+            if (!motion.matches || !image.animate) return;
+            if (direction) {
+                image.animate([{ opacity: 0, transform: 'translateX(' + direction * 45 + 'px)' },
+                    { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+            } else {
+                // Start over the selected thumbnail, preserving the image's proportions.
+                const from = art.getBoundingClientRect();
+                const to = viewer.getBoundingClientRect();
+                const x = from.left + from.width / 2 - to.left - to.width / 2;
+                const y = from.top + from.height / 2 - to.top - to.height / 2;
+                const scale = Math.min(from.width / to.width, from.height / to.height);
+                viewer.animate([{ opacity: .35, transform: `translate(${x}px,${y}px) scale(${scale})` },
+                    { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            }
+        }
+
+        gallery.forEach(function (art, index) {
             art.addEventListener('click', function (event) {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
-                const card = art.closest('li');
-                const paper = card.querySelector('h3 a');
-                const link = viewer.querySelector('h3 a');
-                link.textContent = paper.title;
-                link.href = paper.href;
-                viewer.querySelector('.paper-credit').textContent =
-                    art.dataset.caption + ' · ' + card.querySelector('.paper-venue').textContent;
-                const image = art.querySelector('img').cloneNode();
-                image.loading = 'eager';
-                const stage = viewer.querySelector('.paper-stage');
-                stage.href = art.href;
-                stage.replaceChildren(image);
-                viewer.showModal();
+                display(index);
             });
         });
+        viewer.querySelectorAll('[data-step]').forEach(function (button) {
+            const step = Number(button.dataset.step);
+            button.addEventListener('click', () => display(current + step, step));
+        });
+        viewer.addEventListener('keydown', function (event) {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            if (event.key === 'ArrowLeft') display(current - 1, -1);
+            if (event.key === 'ArrowRight') display(current + 1, 1);
+        });
+        let start;
+        stage.addEventListener('touchstart', function (event) {
+            start = event.touches.length === 1 ? event.touches[0] : null;
+        }, { passive: true });
+        stage.addEventListener('touchend', function (event) {
+            if (!start) return;
+            const dx = start.clientX - event.changedTouches[0].clientX;
+            const dy = start.clientY - event.changedTouches[0].clientY;
+            start = null;
+            if (Math.abs(dx) > Math.max(50, 1.6 * Math.abs(dy))) {
+                const step = Math.sign(dx);
+                display(current + step, step);
+            }
+        }, { passive: true });
         viewer.addEventListener('click', function (event) {
             if (event.target !== viewer) return;
             const box = viewer.getBoundingClientRect();

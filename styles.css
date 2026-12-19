@@ -78,13 +78,27 @@ h3 { font-size: 16px; margin-bottom: 10px; }
 #copy-email { border: 1px solid var(--line); padding: 2px 9px; border-radius: 3px; font-size: 11px; background: transparent; color: var(--muted); }
 #copy-email:hover { color: var(--accent); border-color: var(--accent); }
 #email-status { color: var(--muted); font-size: 11px; }
+.bond-light { display: none; }
 .intro-photo { position: relative; isolation: isolate; }
 .lattice { position: absolute; width: 136%; max-width: none; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: -1; opacity: .42; color: var(--accent); }
 @media (min-width: 851px) { .intro-photo { margin-right: 9%; } }
 @media (max-width: 540px) { .intro-photo { width: 125px; } }
 @media (prefers-reduced-motion: no-preference) {
-    .lattice path { stroke-dasharray: 840; animation: trace 1.4s ease-out; }
-    @keyframes trace { from { stroke-dashoffset: 840; } }
+    .lattice path { stroke-dasharray: 100; animation: trace 1.3s ease-out; }
+    .lattice circle { transform-box: fill-box; transform-origin: center; animation: atom .7s ease-out .65s; }
+    .lattice circle:nth-child(n+5) { animation-delay: 1.1s; }
+    .lattice .bond-light { display: inline; stroke-dasharray: 7 93; animation: signal 2.2s ease-in-out 1.2s both; }
+    .intro-photo:hover .bond-light { animation: signal-back 1.6s ease-out both; }
+    .lattice { transition: transform .75s cubic-bezier(.2,.8,.2,1); }
+    .intro-photo:hover .lattice { transform: translate(-50%,-50%) rotate(7deg); }
+    @keyframes trace { from { stroke-dashoffset: 100; } }
+    @keyframes atom { 45% { transform: scale(1.65); } }
+    @keyframes signal { 0% { opacity: 0; stroke-dashoffset: 7; } 12%,88% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
+    @keyframes signal-back { 0% { opacity: 0; stroke-dashoffset: -100; } 12%,88% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 7; } }
+    .paper-view[open]::backdrop { animation: dim .28s ease-out; }
+    @keyframes dim { from { opacity: 0; } }
+    .paper-art { transition: box-shadow .3s, transform .3s; }
+    .paper-art:is(:hover,:focus-visible) { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgb(32 38 53 / .35); }
 }
 .selected-papers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 32px; list-style: none; margin: 0; padding: 0; }
 .selected-papers li { line-height: 1.5; }
@@ -102,11 +116,15 @@ h3 { font-size: 16px; margin-bottom: 10px; }
 .paper-art:is(:hover,:focus-visible) span { transform: translate(1px,-2px); }
 .paper-view { width: min(980px,94vw); max-height: 94dvh; padding: 20px; border: 0; border-radius: 10px; background: var(--surface); color: var(--ink); }
 .paper-view::backdrop { background: rgb(13 18 25 / .72); }
-.paper-view[open], .project-card details[open] .project-body { animation: settle .24s ease-out; }
-.paper-view button { margin: 0 0 10px auto; }
+.project-card details[open] .project-body { animation: settle .24s ease-out; }
+.paper-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.paper-position { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+.paper-controls button { width: 42px; height: 42px; }
+.paper-controls button:last-child { margin-left: auto; }
+.paper-controls button:hover { background: var(--accent); color: var(--paper); }
 .paper-art[data-caption="TOC graphic"] img { width: 82%; height: 82%; }
 .paper-stage { display: block; cursor: zoom-in; }
-.paper-view img { width: 100%; max-height: 60dvh; object-fit: contain; background: white; }
+.paper-view img { width: 100%; height: min(54dvh, 54vw); object-fit: contain; background: white; }
 .paper-credit { margin: 16px 0 4px; }
 .paper-view h3 { font-size: 17px; margin: 0; }
 html:has(.paper-view[open]) { overflow: hidden; }
@@ -115,6 +133,7 @@ html:has(.paper-view[open]) { overflow: hidden; }
     .selected-papers h3 { font-size: 18px; }
     .selected-papers .paper-venue { margin-top: 10px; font-size: 13px; }
     .paper-view { padding: 14px; }
+    .paper-view img { height: min(49dvh, 88vw); }
     .paper-art[data-caption="TOC graphic"] img { width: 78%; }
 }
 .selected-section, .news-section, .about-section { border-top: 1px solid var(--line); padding-top: 30px; }

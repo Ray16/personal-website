@@ -83,7 +83,8 @@
                 </div>
                 <figure class="intro-photo">
                     <svg class="lattice" viewBox="0 0 380 330" aria-hidden="true" fill="none" stroke="currentColor">
-                        <path d="M8 124 39 106 39 70 70 52 101 70 101 106 70 124 39 106 M70 52V16 M101 70 132 52 M248 278 279 260 310 278 341 260 341 224 310 206 279 224 279 260 M341 224 372 206 M310 278V314"/>
+                        <path id="bonds" pathLength="100" d="M8 124 39 106 39 70 70 52 101 70 101 106 70 124 39 106 M70 52V16 M101 70 132 52 M248 278 279 260 310 278 341 260 341 224 310 206 279 224 279 260 M341 224 372 206 M310 278V314"/>
+                        <use class="bond-light" href="#bonds" stroke-width="3" stroke-linecap="round"/>
                         <g fill="currentColor">
                             <circle cx="39" cy="106" r="4"/><circle cx="70" cy="52" r="5"/><circle cx="8" cy="124" r="2"/><circle cx="70" cy="16" r="2"/>
                             <circle cx="341" cy="224" r="4"/><circle cx="310" cy="278" r="5"/><circle cx="372" cy="206" r="2"/><circle cx="310" cy="314" r="2"/>
@@ -135,7 +136,12 @@
                 </li>
             </ul>
             <dialog class="paper-view" aria-labelledby="paper-title">
-                <form method="dialog"><button aria-label="Close graphic" autofocus>×</button></form>
+                <form method="dialog" class="paper-controls">
+                    <button type="button" data-step="-1" aria-label="Previous graphic">←</button>
+                    <span class="paper-position" aria-live="polite"></span>
+                    <button type="button" data-step="1" aria-label="Next graphic">→</button>
+                    <button aria-label="Close graphic" autofocus>×</button>
+                </form>
                 <a class="paper-stage" target="_blank" rel="noopener" aria-label="Open full-size graphic"></a>
                 <p class="paper-credit"></p>
                 <h3 id="paper-title"><a target="_blank" rel="noopener"></a></h3>
